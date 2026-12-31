@@ -1,50 +1,15 @@
 # Dependencies
 node_modules/
 
-# Build outputs
-out/
+# Frontend build output
+dist/
+dist-ssr/
 
-# Logs and temp files
+# Rust / Tauri build artifacts
+src-tauri/target/
+
+# Logs & OS junk
 *.log
-*.tmp
-
-# Environment
-.env
-.env.local
-*.env.*
-
-# Editors
-.vscode/
-.idea/
-
-# Python
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-/venv/
-/.venv/
-/env/
-
-# Coverage
-coverage/
-htmlcov/
-.coverage
-
-# Distribution / packaging
-.dist/
-*.tar.gz
-*.whl
-
-# Testing
-.vitest/
-
-# Downloads
-downloads/
-
-# Tool config
-.opencode/
-.mavis/
-
-# Husky internal
-.husky/_
+npm-debug.log*
+.DS_Store
+Thumbs.db

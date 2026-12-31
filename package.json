@@ -1,149 +1,31 @@
 {
-  "name": "easy-downloader",
-  "version": "2.5.1",
-  "description": "Desktop app to download videos and audio from YouTube, Spotify and ~1700 sites",
-  "author": "Jose Amoreno <joseamorenoc025@gmail.com>",
-  "main": "./out/main/index.js",
+  "name": "easydownloaderv2",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
   "scripts": {
-    "dev": "electron-vite dev",
-    "build": "electron-vite build",
-    "preview": "electron-vite preview",
-    "dist": "npm run build && electron-builder",
-    "dist:win": "npm run build && electron-builder --win",
-    "dist:linux": "npm run build && electron-builder --linux",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage",
-    "test:e2e": "playwright test",
-    "test:e2e:headed": "playwright test --headed",
-    "test:e2e:ui": "playwright test --ui",
-    "lint": "eslint src/",
-    "lint:fix": "eslint src/ --fix",
-    "format": "prettier --write \"src/**/*.{ts,tsx,json,css}\"",
-    "format:check": "prettier --check \"src/**/*.{ts,tsx,json,css}\"",
-    "prepare": "husky"
-  },
-  "lint-staged": {
-    "*.{ts,tsx}": [
-      "eslint --fix",
-      "prettier --write"
-    ],
-    "*.{json,css}": [
-      "prettier --write"
-    ]
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri"
   },
   "dependencies": {
-    "@ffmpeg-installer/ffmpeg": "^1.1.0",
-    "electron-store": "^10.0.0",
-    "electron-updater": "^6.3.9",
-    "framer-motion": "^12.42.2",
-    "fuse.js": "^7.5.0",
-    "spotify-url-info": "^3.3.1",
-    "yt-dlp-wrap": "^2.3.12"
+    "@tauri-apps/api": "^2.5.0",
+    "@tauri-apps/plugin-dialog": "^2.2.0",
+    "@tauri-apps/plugin-opener": "^2.2.6",
+    "lucide-react": "^0.487.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@electron-toolkit/preload": "^3.0.1",
-    "@electron-toolkit/utils": "^3.0.0",
-    "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.61.1",
-    "@testing-library/jest-dom": "^6.9.1",
-    "@testing-library/react": "^16.3.2",
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
+    "@tauri-apps/cli": "^2.5.0",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
     "@vitejs/plugin-react": "^4.3.4",
-    "autoprefixer": "^10.5.4",
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
-    "electron": "^43.1.1",
-    "electron-builder": "26.8.1",
-    "electron-vite": "^5.0.0",
-    "eslint": "^10.7.0",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-prettier": "^5.5.6",
-    "happy-dom": "^20.10.6",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.0.8",
-    "postcss": "^8.5.21",
-    "prettier": "^3.8.4",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "tailwind-merge": "^3.6.0",
-    "tailwindcss": "^3.4.15",
-    "tailwindcss-animate": "^1.0.7",
-    "typescript": "^5.6.3",
-    "typescript-eslint": "^8.65.0",
-    "vite": "^7.3.5",
-    "vitest": "^4.1.10"
-  },
-  "build": {
-    "appId": "com.easydownloader.app",
-    "productName": "EasyDownloader",
-    "publish": {
-      "provider": "github",
-      "owner": "joseamorenoc025",
-      "repo": "easy-downloader"
-    },
-    "directories": {
-      "output": "dist"
-    },
-    "files": [
-      "out/**/*"
-    ],
-    "extraResources": [
-      {
-        "from": "resources/icon.png",
-        "to": "icon.png"
-      }
-    ],
-    "win": {
-      "target": [
-        "nsis",
-        "portable"
-      ],
-      "icon": "resources/icon.ico",
-      "signAndEditExecutable": false,
-      "extraResources": [
-        {
-          "from": "node_modules/@ffmpeg-installer/win32-x64",
-          "to": "ffmpeg"
-        }
-      ]
-    },
-    "linux": {
-      "target": [
-        "AppImage",
-        "deb"
-      ],
-      "icon": "resources/icon.png",
-      "category": "AudioVideo",
-      "extraResources": [
-        {
-          "from": "node_modules/@ffmpeg-installer/linux-x64",
-          "to": "ffmpeg"
-        }
-      ]
-    },
-    "deb": {
-      "depends": [
-        "libgtk-3-0",
-        "libnotify4",
-        "libnss3",
-        "libxss1",
-        "libxtst6",
-        "xdg-utils",
-        "libatspi2.0-0",
-        "libuuid1",
-        "libsecret-1-0"
-      ],
-      "priority": "optional",
-      "compression": "xz"
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true,
-      "shortcutName": "EasyDownloader"
-    }
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.0"
   }
 }
